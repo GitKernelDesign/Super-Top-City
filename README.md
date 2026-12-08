@@ -9,6 +9,12 @@ train, piétons et circulation, police à pied, camion de pompiers (incendies),
 ambulance (mission de secours), port industriel, cheat code, **quatre langues**
 (français, anglais, espagnol, allemand).
 
+<img src="screenshot.png" alt="Capture d'écran du jeu : carrefour de LIBERTY HEIGHTS, voiture du joueur à l'arrêt, HUD argent et étoiles de recherche, mini-carte en bas à droite" width="512">
+
+*Capture d'écran du jeu en pleine partie (rendu réel, 256 × 224, agrandi ×2) :
+carrefour à quatre voies, voiture du joueur au centre, HUD (argent, étoiles de
+recherche, chrono) et mini-carte du quartier.*
+
 ## Jouer
 
 Ouvrir `SuperTopCity.html` dans un navigateur — ou, pour éviter tout blocage local :
