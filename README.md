@@ -1,5 +1,64 @@
 # SUPER TOP-CITY 1987 — v 1.0.0
 
+**English** · [Français](#français)
+
+<img src="screenshot.png" alt="In-game screenshot: a four-way junction in LIBERTY HEIGHTS with the player car, the HUD (money, wanted stars, timer) and the minimap" width="512">
+
+*In-game capture — real 256 × 224 rendering, shown at 2× (money, wanted stars, timer,
+minimap) · Capture du jeu — rendu réel 256 × 224, affiché ×2 (argent, étoiles de
+recherche, chrono, mini-carte).*
+
+## English
+
+Top-down 8-bit action game, **a single file**: `SuperTopCity.html` (HTML + CSS + JS,
+no external assets: everything is drawn pixel by pixel in canvases, 256 × 224).
+
+Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and train,
+pedestrians and traffic, police on foot, fire truck (blazes), ambulance (rescue
+missions), industrial harbour, cheat code, **four languages** (French, English,
+Spanish, German).
+
+### Play
+
+Open `SuperTopCity.html` in a browser — or, to avoid any local restriction:
+
+```bash
+python3 -m http.server 8000
+# then http://localhost:8000/SuperTopCity.html
+```
+
+Controls: arrows or WASD, **E** get in / get out, **Space** brake, **K** punch,
+**F** shoot, **G** pistol, **H** rifle, **P** pause, **M** mute. The language is
+changed in the main menu (*Language*, cycles FR → EN → ES → DE).
+
+### License
+
+Free software under the **GNU General Public License, version 3 or later**
+(`GPL-3.0-or-later`) — full text in [`LICENSE`](LICENSE).
+
+The game, its code, graphics and sounds are covered: you may use, study, modify and
+redistribute it, including modified versions, provided you **keep the same licence**
+(copyleft) and **credit the author**. The GPL also allows commercial use; it does not
+allow turning a derivative into proprietary software.
+
+```
+Copyright (C) 2026 GitKernelDesign
+SPDX-License-Identifier: GPL-3.0-or-later
+```
+
+The game ships as-is, in its preferred form for modification: `SuperTopCity.html` holds
+the whole readable source, with no build step. Reference text:
+<https://www.gnu.org/licenses/gpl-3.0.html>.
+
+### Assets
+
+`assets/` holds every PNG extracted from the game (open `assets/index.html` for the
+gallery), the recap sheet and the detailed documentation: `assets/README.md` (in French).
+
+---
+
+## Français
+
 Jeu d'action urbain en vue de dessus, graphisme 8 bits, **un seul fichier** :
 `SuperTopCity.html` (HTML + CSS + JS, aucune ressource externe : tout est dessiné
 au pixel dans des canvas, 256 × 224).
@@ -9,13 +68,7 @@ train, piétons et circulation, police à pied, camion de pompiers (incendies),
 ambulance (mission de secours), port industriel, cheat code, **quatre langues**
 (français, anglais, espagnol, allemand).
 
-<img src="screenshot.png" alt="Capture d'écran du jeu : carrefour de LIBERTY HEIGHTS, voiture du joueur à l'arrêt, HUD argent et étoiles de recherche, mini-carte en bas à droite" width="512">
-
-*Capture d'écran du jeu en pleine partie (rendu réel, 256 × 224, agrandi ×2) :
-carrefour à quatre voies, voiture du joueur au centre, HUD (argent, étoiles de
-recherche, chrono) et mini-carte du quartier.*
-
-## Jouer
+### Jouer
 
 Ouvrir `SuperTopCity.html` dans un navigateur — ou, pour éviter tout blocage local :
 
@@ -26,9 +79,9 @@ python3 -m http.server 8000
 
 Commandes : flèches ou WASD, **E** monter/descendre, **Espace** freiner, **K** frapper,
 **F** tirer, **G** pistolet, **H** fusil, **P** pause, **M** muet. La langue se change
-dans le menu (*Langue*).
+dans le menu principal (*Langue*, cycle FR → EN → ES → DE).
 
-## Licence
+### Licence
 
 Logiciel libre sous **GNU General Public License, version 3 ou ultérieure**
 (`GPL-3.0-or-later`) — texte intégral dans [`LICENSE`](LICENSE).
@@ -49,7 +102,7 @@ Le jeu est distribué tel quel, dans sa forme préférée pour la modification :
 Texte de référence : <https://www.gnu.org/licenses/gpl-3.0.html> (et sa
 [traduction française non officielle](https://www.gnu.org/licenses/gpl-3.0.fr.html)).
 
-## Ressources
+### Ressources
 
 `assets/` contient tous les PNG extraits du jeu (galerie à ouvrir : `assets/index.html`),
 la planche récapitulative et la documentation détaillée : `assets/README.md`.
