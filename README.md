@@ -16,7 +16,8 @@ no external assets: everything is drawn pixel by pixel in canvases, 256 × 224).
 Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and train,
 pedestrians and traffic, police on foot, fire truck (blazes), ambulance (rescue
 missions), industrial harbour, cheat code, **four languages** (French, English,
-Spanish, German) and a **light CRT effect** (scanlines, vignette, glass glare).
+Spanish, German) and a **light CRT effect** (scanlines, vignette, glass glare),
+**off by default** — switch it on with the *CRT* entry of the main menu or the **V** key.
 
 ### Play
 
@@ -67,7 +68,8 @@ Trois villes fixes (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tramway
 train, piétons et circulation, police à pied, camion de pompiers (incendies),
 ambulance (mission de secours), port industriel, cheat code, **quatre langues**
 (français, anglais, espagnol, allemand) et un **léger effet CRT** (lignes de
-balayage, vignettage, reflet de verre).
+balayage, vignettage, reflet de verre), **éteint par défaut** — on l'allume par
+l'entrée *CRT* du menu principal ou la touche **V**.
 
 ### Jouer
 

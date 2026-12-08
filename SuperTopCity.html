@@ -84,7 +84,7 @@ ctx.imageSmoothingEnabled = false;
 // ---------- effet CRT léger : une surcouche CSS, réglable avec V ----------
 // Les lignes de balayage suivent le facteur d'agrandissement : une ligne sombre
 // par rangée de pixels du jeu, donc jamais de moiré quel que soit l'écran.
-let crt = true, pxEchelle = 3;
+let crt = false, pxEchelle = 3;      // par défaut : CRT éteint
 const ecran = document.getElementById('ecran');
 function majCRT(){
   try{
@@ -3761,7 +3761,8 @@ addEventListener('keydown',e=>{
       if(menuIdx===0){ restart(); msg(TRAD('MISSION : VA AU MARQUEUR JAUNE !')); }
       else if(menuIdx===1){ state='rules'; }
       else if(menuIdx===2){ carteIdx=mapIdx; state='maps'; }
-      else cycleLang();                        // FR -> EN -> ES -> DE
+      else if(menuIdx===3) cycleLang();        // FR -> EN -> ES -> DE
+      else { crt=!crt; majCRT(); }             // CRT : ON / OFF
       return;
     }
     return;
@@ -5628,7 +5629,7 @@ function drawHUD(){
 // =====================================================================
 //  MENU PRINCIPAL
 // =====================================================================
-const MENU=['LANCER LE JEU','REGLES DU JEU','CHOISIR LA CARTE','LANGUE'];
+const MENU=['LANCER LE JEU','REGLES DU JEU','CHOISIR LA CARTE','LANGUE','CRT'];
 const NIVEAU=['SIMPLE','MOYENNE','COMPLEXE'];
 let menuIdx=0;                       // item du menu principal
 let pauseIdx=0;                      // item du menu pause
@@ -5659,14 +5660,16 @@ function fondMenu(){
 function drawMenuJeu(){
   fondMenu();
   for(let i=0;i<MENU.length;i++){
-    const y=76+i*18;
+    const y=70+i*15;                    // cinq entrées : interligne resserré
     if(i===menuIdx){
-      ctx.fillStyle='#1c1c30'; ctx.fillRect(20,y-12,VIEW_W-40,16);
-      ctx.fillStyle='#f8b800'; ctx.fillRect(20,y-12,2,16);
-      curseur(27,y-10,'#f8b800');
+      ctx.fillStyle='#1c1c30'; ctx.fillRect(20,y-11,VIEW_W-40,15);
+      ctx.fillStyle='#f8b800'; ctx.fillRect(20,y-11,2,15);
+      curseur(27,y-9,'#f8b800');
     }
-    // la dernière entrée affiche la langue courante, les autres se traduisent
-    const lab=(i===MENU.length-1) ? TRAD('LANGUE')+' : '+LANG_NOM[lang] : TRAD(MENU[i]);
+    // deux entrées affichent leur état courant, les autres se traduisent
+    let lab=TRAD(MENU[i]);
+    if(i===3)      lab=TRAD('LANGUE')+' : '+LANG_NOM[lang];
+    else if(i===4) lab='CRT : '+(crt?'ON':'OFF');
     text(ctx,lab,VIEW_W/2,y,i===menuIdx?'#fcfcfc':'#8a8aa0','center');
   }
   const M=MAPS[mapIdx];
