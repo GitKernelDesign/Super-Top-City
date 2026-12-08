@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Super Top-City 1987 — ressources graphiques</title>
+<style>
+  :root{ color-scheme: dark; }
+  body{ margin:0; padding:28px 32px 64px; background:#0d0d13; color:#d8d8e0;
+        font:14px/1.5 ui-monospace,"DejaVu Sans Mono",monospace; }
+  h1{ font-size:20px; letter-spacing:1px; color:#f8b800; margin:0 0 6px; }
+  h2{ font-size:15px; color:#20e8d8; margin:40px 0 2px; letter-spacing:1px; }
+  p{ margin:6px 0 14px; color:#9a9aa8; max-width:95ch; }
+  code{ color:#f8d878; }
+  nav{ margin:14px 0 0; padding:10px 12px; background:#15151e; border:1px solid #242432; }
+  nav a{ color:#8fb8ff; text-decoration:none; margin-right:16px; white-space:nowrap; }
+  nav a:hover{ color:#fff; }
+  figure{ display:inline-block; vertical-align:top; margin:0 14px 18px 0; padding:8px;
+          background:#12121a; border:1px solid #262634; }
+  figure img{ display:block; image-rendering:pixelated; image-rendering:crisp-edges;
+              background:#08080c; }
+  figcaption{ margin-top:6px; font-size:11px; color:#8a8a9a; }
+  figcaption b{ color:#c8c8d8; font-weight:normal; }
+  .scroll{ max-width:100%; overflow-x:auto; scrollbar-color:#3c3c50 #12121a;
+           scrollbar-width:thin; }
+  figure.large{ display:block; width:max-content; max-width:100%; }
+  figure.large img{ max-width:100%; height:auto; image-rendering:auto; }
+</style>
+</head>
+<body>
+<h1>SUPER TOP-CITY 1987 — ressources graphiques</h1>
+<p>Extraction directe depuis <code>SuperTopCity.html</code> : le jeu dessine ses sprites au pixel
+en JavaScript, donc chaque image ici est produite en rejouant les fonctions de dessin du jeu,
+sans agrandissement ni retouche. Les tailles indiquées sont les tailles réelles des fichiers ;
+l'agrandissement à l'écran est du CSS (<code>image-rendering:pixelated</code>).</p>
+<figure class="figure" style="width:600px;height:auto">
+<img src="planche_nouveautes.png" alt="planche des nouveautes" style="width:600px;height:auto">
+<figcaption><b>planche_nouveautes.png</b><br>300 × 470 px — policiers à pied, conducteur
+éjecté, pompiers, camion de pompier, hangars industriels, caserne, port industriel</figcaption></figure>
+<nav>
+  <a href="#apercus">Aperçus</a>
+  <a href="#monde-cartes">Les trois cartes</a>
+  <a href="#monde-tuiles">Tuiles</a>
+  <a href="#monde-toits">Toits</a>
+  <a href="#monde-monuments">Monuments</a>
+  <a href="#monde-quartiers">Quartiers</a>
+  <a href="#monde-industrie">Industrie</a>
+  <a href="#monde-port">Port</a>
+  <a href="#monde-train">Train</a>
+  <a href="#monde-tramway">Tramway</a>
+  <a href="#vehicules">Véhicules</a>
+  <a href="#vehicules-sprites_base">Sprites de base</a>
+  <a href="#personnages">Personnages</a>
+  <a href="#interface">Interface</a>
+  <a href="#effets">Effets</a>
+</nav>
+<section id="apercus">
+<h2>Aperçus — écrans réels du jeu</h2>
+<p>Rendus par le moteur du jeu lui-même (256 × 224) : menu, règles, choix de la carte, une partie sur chaque ville, la police qui poursuit à pied, pause, arrestation, game over.</p>
+<div class="scroll">
+<figure class=""><img src="apercus/ecran_menu.png" alt="ecran_menu.png" style="width:512px;height:auto"><figcaption><b>ecran_menu.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_menu_carte.png" alt="ecran_menu_carte.png" style="width:512px;height:auto"><figcaption><b>ecran_menu_carte.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_regles.png" alt="ecran_regles.png" style="width:512px;height:auto"><figcaption><b>ecran_regles.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_choix_carte.png" alt="ecran_choix_carte.png" style="width:512px;height:auto"><figcaption><b>ecran_choix_carte.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_menu_anglais.png" alt="ecran_menu_anglais.png" style="width:512px;height:auto"><figcaption><b>ecran_menu_anglais.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_menu_espagnol.png" alt="ecran_menu_espagnol.png" style="width:512px;height:auto"><figcaption><b>ecran_menu_espagnol.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_menu_allemand.png" alt="ecran_menu_allemand.png" style="width:512px;height:auto"><figcaption><b>ecran_menu_allemand.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_jeu_liberty_heights.png" alt="ecran_jeu_liberty_heights.png" style="width:512px;height:auto"><figcaption><b>ecran_jeu_liberty_heights.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_jeu_vieux_port.png" alt="ecran_jeu_vieux_port.png" style="width:512px;height:auto"><figcaption><b>ecran_jeu_vieux_port.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_jeu_neo_kowloon.png" alt="ecran_jeu_neo_kowloon.png" style="width:512px;height:auto"><figcaption><b>ecran_jeu_neo_kowloon.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_police.png" alt="ecran_police.png" style="width:512px;height:auto"><figcaption><b>ecran_police.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_pause.png" alt="ecran_pause.png" style="width:512px;height:auto"><figcaption><b>ecran_pause.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_arrestation.png" alt="ecran_arrestation.png" style="width:512px;height:auto"><figcaption><b>ecran_arrestation.png</b><br>256 × 224 px</figcaption></figure>
+<figure class=""><img src="apercus/ecran_game_over.png" alt="ecran_game_over.png" style="width:512px;height:auto"><figcaption><b>ecran_game_over.png</b><br>256 × 224 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-cartes">
+<h2>Les trois cartes</h2>
+<p><b>LIBERTY HEIGHTS</b> (États-Unis, architecture simple : grille d'avenues, gratte-ciel et parkings), <b>LE VIEUX PORT</b> (Europe, moyenne : maisons à toits de tuiles, cours de gravier, ruelles), <b>NÉO-KOWLOON</b> (Asie, complexe : Tokyo vue de dessus, îlots fusionnés en L, la Sumida et ses cinq ponts rouges, Shibuya, la Tokyo Tower, la pagode de Senso-ji, Ueno en fleurs, Shinjuku et Akihabara). Chaque ville est fixe : même graine à chaque chargement.</p>
+<div class="scroll">
+<figure class="large"><img src="monde/cartes/carte_liberty_heights.png" alt="carte_liberty_heights.png"><figcaption><b>carte_liberty_heights.png</b><br>2016 × 2016 px</figcaption></figure>
+<figure class="large"><img src="monde/cartes/carte_neo_kowloon.png" alt="carte_neo_kowloon.png"><figcaption><b>carte_neo_kowloon.png</b><br>2016 × 2016 px</figcaption></figure>
+<figure class="large"><img src="monde/cartes/carte_vieux_port.png" alt="carte_vieux_port.png"><figcaption><b>carte_vieux_port.png</b><br>2016 × 2016 px</figcaption></figure>
+<figure class=""><img src="monde/cartes/mini_liberty_heights.png" alt="mini_liberty_heights.png" style="width:288px;height:auto"><figcaption><b>mini_liberty_heights.png</b><br>72 × 72 px</figcaption></figure>
+<figure class=""><img src="monde/cartes/mini_neo_kowloon.png" alt="mini_neo_kowloon.png" style="width:288px;height:auto"><figcaption><b>mini_neo_kowloon.png</b><br>72 × 72 px</figcaption></figure>
+<figure class=""><img src="monde/cartes/mini_vieux_port.png" alt="mini_vieux_port.png" style="width:288px;height:auto"><figcaption><b>mini_vieux_port.png</b><br>72 × 72 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-tuiles">
+<h2>Tuiles de sol (16 × 16)</h2>
+<p>Découpées dans les cartes telles que le jeu les dessine. Ce sont des motifs, pas des pièces de puzzle : le jeu peint chaque tuile à partir de son type et de ses voisines. <b>cerisier</b>, <b>parvis</b> et <b>distributeur</b> n'existent que sur NÉO-KOWLOON ; <b>quai</b>, <b>quai_bordure</b> et <b>ponton</b> que sur LE VIEUX PORT.</p>
+<div class="scroll">
+<figure class=""><img src="monde/tuiles/allee.png" alt="allee.png" style="width:96px;height:auto"><figcaption><b>allee.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/arbre.png" alt="arbre.png" style="width:96px;height:auto"><figcaption><b>arbre.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/asphalte.png" alt="asphalte.png" style="width:96px;height:auto"><figcaption><b>asphalte.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/asphalte_egout.png" alt="asphalte_egout.png" style="width:96px;height:auto"><figcaption><b>asphalte_egout.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/bassin.png" alt="bassin.png" style="width:96px;height:auto"><figcaption><b>bassin.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/cerisier.png" alt="cerisier.png" style="width:96px;height:auto"><figcaption><b>cerisier.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/cour.png" alt="cour.png" style="width:96px;height:auto"><figcaption><b>cour.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/distributeur.png" alt="distributeur.png" style="width:96px;height:auto"><figcaption><b>distributeur.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/parvis.png" alt="parvis.png" style="width:96px;height:auto"><figcaption><b>parvis.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/passage_pieton.png" alt="passage_pieton.png" style="width:96px;height:auto"><figcaption><b>passage_pieton.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/pelouse.png" alt="pelouse.png" style="width:96px;height:auto"><figcaption><b>pelouse.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/ponton.png" alt="ponton.png" style="width:96px;height:auto"><figcaption><b>ponton.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/quai.png" alt="quai.png" style="width:96px;height:auto"><figcaption><b>quai.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/quai_bordure.png" alt="quai_bordure.png" style="width:96px;height:auto"><figcaption><b>quai_bordure.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/route_marquage.png" alt="route_marquage.png" style="width:96px;height:auto"><figcaption><b>route_marquage.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/trottoir.png" alt="trottoir.png" style="width:96px;height:auto"><figcaption><b>trottoir.png</b><br>16 × 16 px</figcaption></figure>
+<figure class=""><img src="monde/tuiles/trottoir_bordure.png" alt="trottoir_bordure.png" style="width:96px;height:auto"><figcaption><b>trottoir_bordure.png</b><br>16 × 16 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-toits">
+<h2>Toits et enseignes</h2>
+<p>Immeubles (terrasse), maisons (toit à deux pans), magasins (auvent), <b>hangars industriels</b> à sheds (quatre teintes), <b>caserne des pompiers</b> (portes à l'est ou au sud), enseigne et porte d'armurerie. L'ombre portée est incluse, comme en jeu.</p>
+<div class="scroll">
+<figure class=""><img src="monde/toits/caserne_1.png" alt="caserne_1.png" style="width:156px;height:auto"><figcaption><b>caserne_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/caserne_2.png" alt="caserne_2.png" style="width:156px;height:auto"><figcaption><b>caserne_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/enseigne_armurerie.png" alt="enseigne_armurerie.png" style="width:28px;height:auto"><figcaption><b>enseigne_armurerie.png</b><br>14 × 9 px</figcaption></figure>
+<figure class=""><img src="monde/toits/hopital_1.png" alt="hopital_1.png" style="width:156px;height:auto"><figcaption><b>hopital_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/hopital_2.png" alt="hopital_2.png" style="width:156px;height:auto"><figcaption><b>hopital_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/immeuble_1.png" alt="immeuble_1.png" style="width:156px;height:auto"><figcaption><b>immeuble_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/immeuble_2.png" alt="immeuble_2.png" style="width:156px;height:auto"><figcaption><b>immeuble_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/immeuble_3.png" alt="immeuble_3.png" style="width:156px;height:auto"><figcaption><b>immeuble_3.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/immeuble_4.png" alt="immeuble_4.png" style="width:156px;height:auto"><figcaption><b>immeuble_4.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/magasin_1.png" alt="magasin_1.png" style="width:156px;height:auto"><figcaption><b>magasin_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/magasin_2.png" alt="magasin_2.png" style="width:156px;height:auto"><figcaption><b>magasin_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/magasin_3.png" alt="magasin_3.png" style="width:156px;height:auto"><figcaption><b>magasin_3.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/magasin_4.png" alt="magasin_4.png" style="width:156px;height:auto"><figcaption><b>magasin_4.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/maison_1.png" alt="maison_1.png" style="width:156px;height:auto"><figcaption><b>maison_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/maison_2.png" alt="maison_2.png" style="width:156px;height:auto"><figcaption><b>maison_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/maison_3.png" alt="maison_3.png" style="width:156px;height:auto"><figcaption><b>maison_3.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/maison_4.png" alt="maison_4.png" style="width:156px;height:auto"><figcaption><b>maison_4.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/porte_armurerie.png" alt="porte_armurerie.png" style="width:24px;height:auto"><figcaption><b>porte_armurerie.png</b><br>12 × 5 px</figcaption></figure>
+<figure class=""><img src="monde/toits/usine_1.png" alt="usine_1.png" style="width:156px;height:auto"><figcaption><b>usine_1.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/usine_2.png" alt="usine_2.png" style="width:156px;height:auto"><figcaption><b>usine_2.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/usine_3.png" alt="usine_3.png" style="width:156px;height:auto"><figcaption><b>usine_3.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/toits/usine_4.png" alt="usine_4.png" style="width:156px;height:auto"><figcaption><b>usine_4.png</b><br>78 × 78 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-monuments">
+<h2>Monuments de NÉO-KOWLOON</h2>
+<p>Les pièces uniques de la carte asiatique, dessinées au pixel et ombrées en trame de 50 % : Tokyo Tower, pagode et hall de Senso-ji, tour vitrée de Shinjuku, boutique à néons d'Akihabara, sanctuaire, pont rouge de la Sumida et le carrefour en damier de Shibuya.</p>
+<div class="scroll">
+<figure class=""><img src="monde/monuments/boutique_neon_akihabara.png" alt="boutique_neon_akihabara.png" style="width:234px;height:auto"><figcaption><b>boutique_neon_akihabara.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/carrefour_shibuya.png" alt="carrefour_shibuya.png" style="width:144px;height:auto"><figcaption><b>carrefour_shibuya.png</b><br>48 × 48 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/hall_sensoji.png" alt="hall_sensoji.png" style="width:234px;height:auto"><figcaption><b>hall_sensoji.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/pagode_sensoji.png" alt="pagode_sensoji.png" style="width:234px;height:auto"><figcaption><b>pagode_sensoji.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/pont_rouge_sumida.png" alt="pont_rouge_sumida.png" style="width:144px;height:auto"><figcaption><b>pont_rouge_sumida.png</b><br>48 × 80 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/sanctuaire.png" alt="sanctuaire.png" style="width:234px;height:auto"><figcaption><b>sanctuaire.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/tour_de_tokyo.png" alt="tour_de_tokyo.png" style="width:234px;height:auto"><figcaption><b>tour_de_tokyo.png</b><br>78 × 78 px</figcaption></figure>
+<figure class=""><img src="monde/monuments/tour_vitree_shinjuku.png" alt="tour_vitree_shinjuku.png" style="width:234px;height:auto"><figcaption><b>tour_vitree_shinjuku.png</b><br>78 × 78 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-quartiers">
+<h2>Quartiers (144 × 144)</h2>
+<p>Un pâté de maisons représentatif par carte.</p>
+<div class="scroll">
+<figure class=""><img src="monde/quartiers/quartier_liberty_heights.png" alt="quartier_liberty_heights.png" style="width:432px;height:auto"><figcaption><b>quartier_liberty_heights.png</b><br>144 × 144 px</figcaption></figure>
+<figure class=""><img src="monde/quartiers/quartier_neo_kowloon.png" alt="quartier_neo_kowloon.png" style="width:432px;height:auto"><figcaption><b>quartier_neo_kowloon.png</b><br>144 × 144 px</figcaption></figure>
+<figure class=""><img src="monde/quartiers/quartier_vieux_port.png" alt="quartier_vieux_port.png" style="width:432px;height:auto"><figcaption><b>quartier_vieux_port.png</b><br>144 × 144 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-industrie">
+<h2>Zones industrielles (288 × 288)</h2>
+<p>Les grappes de hangars, découpées dans les cartes : deux pâtés autour d'une usine, toiture à sheds et verrières, cheminée à bande rouge, silos, quais de chargement et cour bétonnée. Elles occupent 10 % des pâtés et restent collées aux bords.</p>
+<div class="scroll">
+<figure class=""><img src="monde/industrie/grappe_liberty_heights.png" alt="grappe_liberty_heights.png" style="width:576px;height:auto"><figcaption><b>grappe_liberty_heights.png</b><br>288 × 288 px</figcaption></figure>
+<figure class=""><img src="monde/industrie/grappe_neo_kowloon.png" alt="grappe_neo_kowloon.png" style="width:576px;height:auto"><figcaption><b>grappe_neo_kowloon.png</b><br>288 × 288 px</figcaption></figure>
+<figure class=""><img src="monde/industrie/grappe_vieux_port.png" alt="grappe_vieux_port.png" style="width:576px;height:auto"><figcaption><b>grappe_vieux_port.png</b><br>288 × 288 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-port">
+<h2>Le port industriel (LE VIEUX PORT)</h2>
+<p>La rangée du haut de la carte européenne, découpée telle que le jeu la peint : la mer, le quai de béton et sa ligne jaune, le <b>ponton de pêche</b> et ses petits bateaux, le <b>terminal à conteneurs</b> (porte-conteneurs à couple, portiques de quai, rangées de conteneurs), la <b>grue de levage</b> et le <b>phare</b> au bout de son môle.</p>
+<div class="scroll">
+<figure class=""><img src="monde/port/grue_et_phare.png" alt="grue_et_phare.png" style="width:1120px;height:auto"><figcaption><b>grue_et_phare.png</b><br>560 × 152 px</figcaption></figure>
+<figure class=""><img src="monde/port/ponton_peche.png" alt="ponton_peche.png" style="width:768px;height:auto"><figcaption><b>ponton_peche.png</b><br>384 × 152 px</figcaption></figure>
+<figure class=""><img src="monde/port/porte_conteneurs.png" alt="porte_conteneurs.png" style="width:704px;height:auto"><figcaption><b>porte_conteneurs.png</b><br>352 × 112 px</figcaption></figure>
+<figure class=""><img src="monde/port/terminal_conteneurs.png" alt="terminal_conteneurs.png" style="width:768px;height:auto"><figcaption><b>terminal_conteneurs.png</b><br>384 × 152 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-train">
+<h2>Train</h2>
+<p>La voie ferrée peinte dans la carte (<b>NÉO-KOWLOON</b> seulement) : ballast en trame et traverses, deux rails clairs, <b>toujours au sol et sans ombre</b>, et une <b>gare</b> posée sur le trottoir — quai, abri bleu et panneau jaune au pictogramme de motrice.</p>
+<div class="scroll">
+<figure class=""><img src="monde/train/gare.png" alt="gare.png" style="width:384px;height:auto"><figcaption><b>gare.png</b><br>128 × 112 px</figcaption></figure>
+<figure class=""><img src="monde/train/voie.png" alt="voie.png" style="width:384px;height:auto"><figcaption><b>voie.png</b><br>128 × 112 px</figcaption></figure>
+</div>
+</section>
+<section id="monde-tramway">
+<h2>Tramway</h2>
+<p>La ligne peinte dans la carte (<b>LE VIEUX PORT</b> et <b>NÉO-KOWLOON</b>) : la voie au sol (traverses + deux rails, sans ombre), un quai avec son abri et son panneau, la rampe d'accès et le viaduc qui passe au-dessus des maisons, avec son ombre en trame de 50 %.</p>
+<div class="scroll">
+<figure class=""><img src="monde/tramway/quai.png" alt="quai.png" style="width:224px;height:auto"><figcaption><b>quai.png</b><br>112 × 88 px</figcaption></figure>
+<figure class=""><img src="monde/tramway/rampe.png" alt="rampe.png" style="width:240px;height:auto"><figcaption><b>rampe.png</b><br>120 × 120 px</figcaption></figure>
+<figure class=""><img src="monde/tramway/viaduc.png" alt="viaduc.png" style="width:240px;height:auto"><figcaption><b>viaduc.png</b><br>120 × 141 px</figcaption></figure>
+</div>
+</section>
+<section id="vehicules">
+<h2>Véhicules — planches de 32 rotations</h2>
+<p>Chaque PNG est une planche de 32 images côte à côte : image <b>0</b> = véhicule tourné vers le <b>haut</b>, puis 11,25° par image dans le sens horaire. C'est exactement le découpage utilisé par le jeu (<code>sprIndex()</code>). Case : 24 px (berlines), 36 px (camions), 18 px (motos), 42 px (tramway, caisse de 13 × 36), 42 px (locomotive, caisse de 13 × 40), 42 px (camion de pompier, caisse de 16 × 30).</p>
+<div class="scroll">
+<figure class="large"><img src="vehicules/ambulance.png" alt="ambulance.png"><figcaption><b>ambulance.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_bleue.png" alt="berline_bleue.png" style="width:1536px;height:auto"><figcaption><b>berline_bleue.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_cyan.png" alt="berline_cyan.png" style="width:1536px;height:auto"><figcaption><b>berline_cyan.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_grise.png" alt="berline_grise.png" style="width:1536px;height:auto"><figcaption><b>berline_grise.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_orange.png" alt="berline_orange.png" style="width:1536px;height:auto"><figcaption><b>berline_orange.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_verte.png" alt="berline_verte.png" style="width:1536px;height:auto"><figcaption><b>berline_verte.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/berline_violette.png" alt="berline_violette.png" style="width:1536px;height:auto"><figcaption><b>berline_violette.png</b><br>768 × 24 px</figcaption></figure>
+<figure class="large"><img src="vehicules/camion_blanc.png" alt="camion_blanc.png"><figcaption><b>camion_blanc.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class="large"><img src="vehicules/camion_bleu.png" alt="camion_bleu.png"><figcaption><b>camion_bleu.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class="large"><img src="vehicules/camion_jaune.png" alt="camion_jaune.png"><figcaption><b>camion_jaune.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class="large"><img src="vehicules/camion_pompier.png" alt="camion_pompier.png"><figcaption><b>camion_pompier.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class="large"><img src="vehicules/camion_rouge.png" alt="camion_rouge.png"><figcaption><b>camion_rouge.png</b><br>1152 × 36 px</figcaption></figure>
+<figure class="large"><img src="vehicules/locomotive.png" alt="locomotive.png"><figcaption><b>locomotive.png</b><br>1472 × 46 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_bleue.png" alt="moto_bleue.png" style="width:1152px;height:auto"><figcaption><b>moto_bleue.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_bleue_joueur.png" alt="moto_bleue_joueur.png" style="width:1152px;height:auto"><figcaption><b>moto_bleue_joueur.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_bleue_stationnee.png" alt="moto_bleue_stationnee.png" style="width:1152px;height:auto"><figcaption><b>moto_bleue_stationnee.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_jaune.png" alt="moto_jaune.png" style="width:1152px;height:auto"><figcaption><b>moto_jaune.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_jaune_joueur.png" alt="moto_jaune_joueur.png" style="width:1152px;height:auto"><figcaption><b>moto_jaune_joueur.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_jaune_stationnee.png" alt="moto_jaune_stationnee.png" style="width:1152px;height:auto"><figcaption><b>moto_jaune_stationnee.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_rouge.png" alt="moto_rouge.png" style="width:1152px;height:auto"><figcaption><b>moto_rouge.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_rouge_joueur.png" alt="moto_rouge_joueur.png" style="width:1152px;height:auto"><figcaption><b>moto_rouge_joueur.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_rouge_stationnee.png" alt="moto_rouge_stationnee.png" style="width:1152px;height:auto"><figcaption><b>moto_rouge_stationnee.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_verte.png" alt="moto_verte.png" style="width:1152px;height:auto"><figcaption><b>moto_verte.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_verte_joueur.png" alt="moto_verte_joueur.png" style="width:1152px;height:auto"><figcaption><b>moto_verte_joueur.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/moto_verte_stationnee.png" alt="moto_verte_stationnee.png" style="width:1152px;height:auto"><figcaption><b>moto_verte_stationnee.png</b><br>576 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/police_gyro_a.png" alt="police_gyro_a.png" style="width:1536px;height:auto"><figcaption><b>police_gyro_a.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/police_gyro_b.png" alt="police_gyro_b.png" style="width:1536px;height:auto"><figcaption><b>police_gyro_b.png</b><br>768 × 24 px</figcaption></figure>
+<figure class=""><img src="vehicules/taxi.png" alt="taxi.png" style="width:1536px;height:auto"><figcaption><b>taxi.png</b><br>768 × 24 px</figcaption></figure>
+<figure class="large"><img src="vehicules/tramway.png" alt="tramway.png"><figcaption><b>tramway.png</b><br>1344 × 42 px</figcaption></figure>
+<figure class=""><img src="vehicules/voiture_joueur.png" alt="voiture_joueur.png" style="width:1536px;height:auto"><figcaption><b>voiture_joueur.png</b><br>768 × 24 px</figcaption></figure>
+<figure class="large"><img src="vehicules/wagon.png" alt="wagon.png"><figcaption><b>wagon.png</b><br>1344 × 42 px</figcaption></figure>
+</div>
+</section>
+<section id="vehicules-sprites_base">
+<h2>Véhicules — sprites de base</h2>
+<p>Le dessin d'origine, avant rotation (avant du véhicule en haut). En bas, la planche <b>motos_pilotes</b> : les six pilotes de la circulation, chacun avec sa veste, sa carnation et son casque (ou ses cheveux) — ce sont eux qu'on voit rouler dans les rues des trois cartes, et celui qui est éjecté quand on vole la moto.</p>
+<div class="scroll">
+<figure class=""><img src="vehicules/sprites_base/ambulance.png" alt="ambulance.png" style="width:96px;height:auto"><figcaption><b>ambulance.png</b><br>16 × 30 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_bleue.png" alt="berline_bleue.png" style="width:72px;height:auto"><figcaption><b>berline_bleue.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_cyan.png" alt="berline_cyan.png" style="width:72px;height:auto"><figcaption><b>berline_cyan.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_grise.png" alt="berline_grise.png" style="width:72px;height:auto"><figcaption><b>berline_grise.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_orange.png" alt="berline_orange.png" style="width:72px;height:auto"><figcaption><b>berline_orange.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_verte.png" alt="berline_verte.png" style="width:72px;height:auto"><figcaption><b>berline_verte.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/berline_violette.png" alt="berline_violette.png" style="width:72px;height:auto"><figcaption><b>berline_violette.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/camion_blanc.png" alt="camion_blanc.png" style="width:96px;height:auto"><figcaption><b>camion_blanc.png</b><br>16 × 28 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/camion_bleu.png" alt="camion_bleu.png" style="width:96px;height:auto"><figcaption><b>camion_bleu.png</b><br>16 × 28 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/camion_jaune.png" alt="camion_jaune.png" style="width:96px;height:auto"><figcaption><b>camion_jaune.png</b><br>16 × 28 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/camion_pompier.png" alt="camion_pompier.png" style="width:96px;height:auto"><figcaption><b>camion_pompier.png</b><br>16 × 30 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/camion_rouge.png" alt="camion_rouge.png" style="width:96px;height:auto"><figcaption><b>camion_rouge.png</b><br>16 × 28 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/locomotive.png" alt="locomotive.png" style="width:78px;height:auto"><figcaption><b>locomotive.png</b><br>13 × 40 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_bleue.png" alt="moto_bleue.png" style="width:48px;height:auto"><figcaption><b>moto_bleue.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_bleue_joueur.png" alt="moto_bleue_joueur.png" style="width:48px;height:auto"><figcaption><b>moto_bleue_joueur.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_bleue_stationnee.png" alt="moto_bleue_stationnee.png" style="width:48px;height:auto"><figcaption><b>moto_bleue_stationnee.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_jaune.png" alt="moto_jaune.png" style="width:48px;height:auto"><figcaption><b>moto_jaune.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_jaune_joueur.png" alt="moto_jaune_joueur.png" style="width:48px;height:auto"><figcaption><b>moto_jaune_joueur.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_jaune_stationnee.png" alt="moto_jaune_stationnee.png" style="width:48px;height:auto"><figcaption><b>moto_jaune_stationnee.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_rouge.png" alt="moto_rouge.png" style="width:48px;height:auto"><figcaption><b>moto_rouge.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_rouge_joueur.png" alt="moto_rouge_joueur.png" style="width:48px;height:auto"><figcaption><b>moto_rouge_joueur.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_rouge_stationnee.png" alt="moto_rouge_stationnee.png" style="width:48px;height:auto"><figcaption><b>moto_rouge_stationnee.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_verte.png" alt="moto_verte.png" style="width:48px;height:auto"><figcaption><b>moto_verte.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_verte_joueur.png" alt="moto_verte_joueur.png" style="width:48px;height:auto"><figcaption><b>moto_verte_joueur.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/moto_verte_stationnee.png" alt="moto_verte_stationnee.png" style="width:48px;height:auto"><figcaption><b>moto_verte_stationnee.png</b><br>8 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/motos_pilotes.png" alt="motos_pilotes.png" style="width:432px;height:auto"><figcaption><b>motos_pilotes.png</b><br>72 × 12 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/police_gyro_a.png" alt="police_gyro_a.png" style="width:72px;height:auto"><figcaption><b>police_gyro_a.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/police_gyro_b.png" alt="police_gyro_b.png" style="width:72px;height:auto"><figcaption><b>police_gyro_b.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/taxi.png" alt="taxi.png" style="width:72px;height:auto"><figcaption><b>taxi.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/tramway.png" alt="tramway.png" style="width:78px;height:auto"><figcaption><b>tramway.png</b><br>13 × 36 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/voiture_joueur.png" alt="voiture_joueur.png" style="width:72px;height:auto"><figcaption><b>voiture_joueur.png</b><br>12 × 18 px</figcaption></figure>
+<figure class=""><img src="vehicules/sprites_base/wagon.png" alt="wagon.png" style="width:78px;height:auto"><figcaption><b>wagon.png</b><br>13 × 36 px</figcaption></figure>
+</div>
+</section>
+<section id="personnages">
+<h2>Personnages</h2>
+<p>Piétons (7 couleurs de veste, 2 images de marche), joueur à pied, coup de poing, client de taxi, <b>policier</b> (marche, appel radio, cinq carnations), <b>conducteur éjecté</b> (au sol, étourdi) et <b>pompier</b> (2 images).</p>
+<div class="scroll">
+<figure class=""><img src="personnages/client_taxi_1.png" alt="client_taxi_1.png" style="width:78px;height:auto"><figcaption><b>client_taxi_1.png</b><br>13 × 13 px</figcaption></figure>
+<figure class=""><img src="personnages/client_taxi_2.png" alt="client_taxi_2.png" style="width:78px;height:auto"><figcaption><b>client_taxi_2.png</b><br>13 × 13 px</figcaption></figure>
+<figure class=""><img src="personnages/conducteur_ejecte.png" alt="conducteur_ejecte.png" style="width:66px;height:auto"><figcaption><b>conducteur_ejecte.png</b><br>11 × 17 px</figcaption></figure>
+<figure class=""><img src="personnages/joueur_a_pied_1.png" alt="joueur_a_pied_1.png" style="width:84px;height:auto"><figcaption><b>joueur_a_pied_1.png</b><br>14 × 13 px</figcaption></figure>
+<figure class=""><img src="personnages/joueur_a_pied_2.png" alt="joueur_a_pied_2.png" style="width:84px;height:auto"><figcaption><b>joueur_a_pied_2.png</b><br>14 × 13 px</figcaption></figure>
+<figure class=""><img src="personnages/joueur_coup_de_poing.png" alt="joueur_coup_de_poing.png" style="width:84px;height:auto"><figcaption><b>joueur_coup_de_poing.png</b><br>14 × 13 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_blanc_1.png" alt="pieton_blanc_1.png" style="width:54px;height:auto"><figcaption><b>pieton_blanc_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_blanc_2.png" alt="pieton_blanc_2.png" style="width:54px;height:auto"><figcaption><b>pieton_blanc_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_bleu_1.png" alt="pieton_bleu_1.png" style="width:54px;height:auto"><figcaption><b>pieton_bleu_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_bleu_2.png" alt="pieton_bleu_2.png" style="width:54px;height:auto"><figcaption><b>pieton_bleu_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_jaune_1.png" alt="pieton_jaune_1.png" style="width:54px;height:auto"><figcaption><b>pieton_jaune_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_jaune_2.png" alt="pieton_jaune_2.png" style="width:54px;height:auto"><figcaption><b>pieton_jaune_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_rose_1.png" alt="pieton_rose_1.png" style="width:54px;height:auto"><figcaption><b>pieton_rose_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_rose_2.png" alt="pieton_rose_2.png" style="width:54px;height:auto"><figcaption><b>pieton_rose_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_rouge_1.png" alt="pieton_rouge_1.png" style="width:54px;height:auto"><figcaption><b>pieton_rouge_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_rouge_2.png" alt="pieton_rouge_2.png" style="width:54px;height:auto"><figcaption><b>pieton_rouge_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_turquoise_1.png" alt="pieton_turquoise_1.png" style="width:54px;height:auto"><figcaption><b>pieton_turquoise_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_turquoise_2.png" alt="pieton_turquoise_2.png" style="width:54px;height:auto"><figcaption><b>pieton_turquoise_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_vert_1.png" alt="pieton_vert_1.png" style="width:54px;height:auto"><figcaption><b>pieton_vert_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pieton_vert_2.png" alt="pieton_vert_2.png" style="width:54px;height:auto"><figcaption><b>pieton_vert_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/policier_1.png" alt="policier_1.png" style="width:54px;height:auto"><figcaption><b>policier_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/policier_2.png" alt="policier_2.png" style="width:54px;height:auto"><figcaption><b>policier_2.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/policier_renfort.png" alt="policier_renfort.png" style="width:78px;height:auto"><figcaption><b>policier_renfort.png</b><br>13 × 18 px</figcaption></figure>
+<figure class=""><img src="personnages/policiers_carnations.png" alt="policiers_carnations.png" style="width:282px;height:auto"><figcaption><b>policiers_carnations.png</b><br>47 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pompier_1.png" alt="pompier_1.png" style="width:54px;height:auto"><figcaption><b>pompier_1.png</b><br>9 × 12 px</figcaption></figure>
+<figure class=""><img src="personnages/pompier_2.png" alt="pompier_2.png" style="width:54px;height:auto"><figcaption><b>pompier_2.png</b><br>9 × 12 px</figcaption></figure>
+</div>
+</section>
+<section id="interface">
+<h2>Interface</h2>
+<p>Police bitmap 5 × 7 (planche de caractères), étoiles de recherche, exemple de texte.</p>
+<div class="scroll">
+<figure class=""><img src="interface/etoiles_recherche_2sur5.png" alt="etoiles_recherche_2sur5.png" style="width:176px;height:auto"><figcaption><b>etoiles_recherche_2sur5.png</b><br>44 × 10 px</figcaption></figure>
+<figure class=""><img src="interface/etoiles_recherche_allumees.png" alt="etoiles_recherche_allumees.png" style="width:176px;height:auto"><figcaption><b>etoiles_recherche_allumees.png</b><br>44 × 10 px</figcaption></figure>
+<figure class=""><img src="interface/exemple_texte.png" alt="exemple_texte.png" style="width:640px;height:auto"><figcaption><b>exemple_texte.png</b><br>160 × 20 px</figcaption></figure>
+<figure class=""><img src="interface/police_5x7.png" alt="police_5x7.png" style="width:384px;height:auto"><figcaption><b>police_5x7.png</b><br>96 × 126 px</figcaption></figure>
+</div>
+</section>
+<section id="effets">
+<h2>Effets</h2>
+<p>Fumée, brûlure, sang, trois images d'explosion, marqueurs de mission.</p>
+<div class="scroll">
+<figure class=""><img src="effets/explosion_1.png" alt="explosion_1.png" style="width:264px;height:auto"><figcaption><b>explosion_1.png</b><br>44 × 44 px</figcaption></figure>
+<figure class=""><img src="effets/explosion_2.png" alt="explosion_2.png" style="width:264px;height:auto"><figcaption><b>explosion_2.png</b><br>44 × 44 px</figcaption></figure>
+<figure class=""><img src="effets/explosion_3.png" alt="explosion_3.png" style="width:264px;height:auto"><figcaption><b>explosion_3.png</b><br>44 × 44 px</figcaption></figure>
+<figure class=""><img src="effets/flaque_sang.png" alt="flaque_sang.png" style="width:120px;height:auto"><figcaption><b>flaque_sang.png</b><br>20 × 20 px</figcaption></figure>
+<figure class=""><img src="effets/fumee.png" alt="fumee.png" style="width:60px;height:auto"><figcaption><b>fumee.png</b><br>10 × 10 px</figcaption></figure>
+<figure class=""><img src="effets/marqueur_livraison.png" alt="marqueur_livraison.png" style="width:168px;height:auto"><figcaption><b>marqueur_livraison.png</b><br>28 × 26 px</figcaption></figure>
+<figure class=""><img src="effets/marqueur_pickup.png" alt="marqueur_pickup.png" style="width:168px;height:auto"><figcaption><b>marqueur_pickup.png</b><br>28 × 26 px</figcaption></figure>
+<figure class=""><img src="effets/trace_brulure.png" alt="trace_brulure.png" style="width:120px;height:auto"><figcaption><b>trace_brulure.png</b><br>20 × 20 px</figcaption></figure>
+</div>
+</section>
+</body>
+</html>
