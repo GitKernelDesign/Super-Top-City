@@ -444,7 +444,7 @@ majLangPage();
 const MAPS=[
   { id:'usa', nom:'LIBERTY HEIGHTS', pays:'ÉTATS-UNIS', arch:'GRILLE & GRATTE-CIEL',
     niveau:1, seed:1987, tram:false, train:false,   // carte sans tramway ni train
-    trafic:[72,45,84],                              // [visé, autour du joueur, plafond dur]
+    trafic:[61,38,71],                              // [visé, autour du joueur, plafond dur]
     merge:0.06, parks:0.07, parkPond:0.25, parkTrees:3, annexe:0.30,
     courtyard:T_YARD, courtyardDecor:2, armory:0.26,
     lots:[0,0,1,1,2,2,3,4, 9,10,11, 5],        // gratte-ciel et parkings
@@ -455,7 +455,7 @@ const MAPS=[
 
   { id:'europe', nom:'LE VIEUX PORT', pays:'EUROPE', arch:'RUELLES & TOITS DE TUILES',
     niveau:2, seed:1452, train:false, port:true,     // carte sans train, avec le port
-    trafic:[62,38,72],                              // ruelles pavées du port : un cran en dessous
+    trafic:[53,32,61],                              // ruelles pavées du port : un cran en dessous
     merge:0.28, parks:0.16, parkPond:0.55, parkTrees:7, annexe:0.45,
     courtyard:T_PATH, courtyardDecor:3, armory:0.18,
     lots:[5,6,7,8, 5,6,7,8, 9,10,11,12, 0,3,4],
@@ -467,7 +467,7 @@ const MAPS=[
 
   { id:'asie', nom:'NÉO-KOWLOON', pays:'ASIE', arch:'LABYRINTHE DENSE',
     niveau:3, seed:7331, sens:'gauche',    // on y roule à gauche
-    trafic:[60,36,72],                      // ruelles étroites : un peu moins de caisses
+    trafic:[51,31,61],                      // ruelles étroites : un peu moins de caisses
     merge:0.48, parks:0.10, parkPond:0.40, parkTrees:5, annexe:0.60,
     courtyard:T_YARD, courtyardDecor:4, armory:0.15,
     lots:[3,4,5,6,9,10,12, 0,1,2, 9,12, 5,6, 3,9],
@@ -4882,7 +4882,7 @@ function updatePed(p,dt){
     if(p.t<=0){
       p.t=0.7+Math.random()*2.4;
       // parfois : traverser pour aller prendre une voiture garée
-      const capT=(WORLD.trafic||[72,45,84])[2];
+      const capT=(WORLD.trafic||[61,38,71])[2];
       if(!p.metier && (p.essai||0)<2 && Math.random()<0.15 && traficActuel()<capT){
         const c=voitureAPrendre(p);
         if(c){ c.reserve=true; p.go=c; p.essai=(p.essai||0)+1; return; }
@@ -5135,7 +5135,7 @@ function update(dt){
   trafSpawnCd-=dt;
   if(trafSpawnCd<=0){
     trafSpawnCd=0.18;
-    const cap=WORLD.trafic||[72,45,84];         // [visé, autour du joueur, plafond dur]
+    const cap=WORLD.trafic||[61,38,71];         // [visé, autour du joueur, plafond dur]
     let n=0, near=0;
     for(const c of cars) if(c.ai==='traffic'){
       n++;
@@ -5828,7 +5828,7 @@ function setMap(i){
   spawnPompiers(3);                               // l'équipe de garde
   spawnFlics(3);                                  // les agents à pied de la carte
   for(let n=0;n<14;n++) spawnPed(SPAWN.x,SPAWN.y,false);
-  for(let n=0, k=Math.round((WORLD.trafic||[72,45,84])[0]*0.55); n<k; n++) spawnTraffic();
+  for(let n=0, k=Math.round((WORLD.trafic||[61,38,71])[0]*0.55); n<k; n++) spawnTraffic();
   msg(TRAD('CARTE : {0}', MAPS[mapIdx].nom));
 }
 

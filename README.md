@@ -14,7 +14,7 @@ Top-down 8-bit action game, **a single file**: `SuperTopCity.html` (HTML + CSS +
 no external assets: everything is drawn pixel by pixel in canvases, 256 × 224).
 
 Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and
-train, pedestrians and **busy traffic** (up to 70 cars per city, which pull over
+train, pedestrians and **busy traffic** (around 60 cars per city, which pull over
 to let the police through), police on foot, fire truck (blazes), ambulance
 (rescue missions), industrial harbour, cheat code, **four languages** (French,
 English, Spanish, German) and a **light CRT effect** (scanlines, vignette, glass
@@ -67,7 +67,7 @@ Jeu d'action urbain en vue de dessus, graphisme 8 bits, **un seul fichier** :
 au pixel dans des canvas, 256 × 224).
 
 Trois villes fixes (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tramway et
-train, piétons et une **circulation dense** (jusqu'à 70 voitures par ville, qui se
+train, piétons et une **circulation dense** (environ 60 voitures par ville, qui se
 rangent pour laisser passer la police), police à pied, camion de pompiers
 (incendies), ambulance (mission de secours), port industriel, cheat code,
 **quatre langues** (français, anglais, espagnol, allemand) et un **léger effet
