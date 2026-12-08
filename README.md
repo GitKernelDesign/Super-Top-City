@@ -24,20 +24,24 @@ dans le menu (*Langue*).
 
 ## Licence
 
-**Creative Commons Attribution — Pas d'utilisation commerciale — Partage dans les mêmes
-conditions 4.0 International (CC BY-NC-SA 4.0)** — texte intégral dans [`LICENSE`](LICENSE).
+Logiciel libre sous **GNU General Public License, version 3 ou ultérieure**
+(`GPL-3.0-or-later`) — texte intégral dans [`LICENSE`](LICENSE).
 
-Tu peux jouer, copier, modifier et redistribuer le jeu et ses ressources (code et
-graphismes) à trois conditions : **citer l'auteur** (*GitKernelDesign*), **ne pas en
-faire un usage commercial**, et **partager tes versions modifiées sous la même licence**.
+Le jeu, son code, ses graphismes et ses sons sont couverts : tu peux l'utiliser,
+l'étudier, le modifier et le redistribuer, y compris sous forme modifiée, à condition
+de **conserver la même licence** (copyleft) et de **citer l'auteur**. La GPL autorise
+aussi un usage commercial ; en revanche elle ne permet pas de rendre une version
+dérivée propriétaire.
 
 ```
-SPDX-License-Identifier: CC-BY-NC-SA-4.0
-© 2026 GitKernelDesign
+Copyright (C) 2026 GitKernelDesign
+SPDX-License-Identifier: GPL-3.0-or-later
 ```
 
-Résumé lisible et texte de référence :
-<https://creativecommons.org/licenses/by-nc-sa/4.0/> (et sa [traduction française](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr)).
+Le jeu est distribué tel quel, dans sa forme préférée pour la modification : le fichier
+`SuperTopCity.html` contient tout le code source lisible, sans étape de compilation.
+Texte de référence : <https://www.gnu.org/licenses/gpl-3.0.html> (et sa
+[traduction française non officielle](https://www.gnu.org/licenses/gpl-3.0.fr.html)).
 
 ## Ressources
 

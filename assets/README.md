@@ -299,6 +299,6 @@ L'extraction est déterministe : deux exécutions donnent des PNG identiques.
 ## Licence
 
 Tout ce dossier (les PNG, la galerie, les scripts d'extraction et cette documentation)
-est publié sous **Creative Commons BY-NC-SA 4.0** : réutilisation libre, y compris
-modifiée, à condition de citer *GitKernelDesign*, de ne pas en faire un usage commercial
-et de partager les versions dérivées sous la même licence. Texte intégral : `../LICENSE`.
+est publié sous **GNU General Public License v3.0 ou ultérieure**, comme le jeu :
+réutilisation, modification et redistribution libres, à condition de conserver la même
+licence et de citer *GitKernelDesign*. Texte intégral : `../LICENSE`.
