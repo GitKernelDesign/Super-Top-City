@@ -5763,8 +5763,8 @@ function drawPause(){
     const y=y0+29+i*13, sel=(i===pauseIdx);
     if(sel){
       ctx.fillStyle='#1c1c30'; ctx.fillRect(40,y-8,VIEW_W-80,11);
-      ctx.fillStyle='#f8b800'; ctx.fillRect(40,y-8,1,11);
-      curseur(47,y-6,'#f8b800');
+      ctx.fillStyle='#f8b800'; ctx.fillRect(40,y-8,2,11);      // trait de sélection
+      curseur(47,y-8,'#f8b800');                              // flèche centrée sur le trait
     }
     text(ctx,TRAD(MENU_PAUSE[i]),VIEW_W/2,y,sel?'#fcfcfc':'#8a8aa0','center');
   }
