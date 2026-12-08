@@ -13,11 +13,12 @@ recherche, chrono, mini-carte).*
 Top-down 8-bit action game, **a single file**: `SuperTopCity.html` (HTML + CSS + JS,
 no external assets: everything is drawn pixel by pixel in canvases, 256 × 224).
 
-Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and train,
-pedestrians and traffic, police on foot, fire truck (blazes), ambulance (rescue
-missions), industrial harbour, cheat code, **four languages** (French, English,
-Spanish, German) and a **light CRT effect** (scanlines, vignette, glass glare),
-**off by default** — switch it on with the *CRT* entry of the main menu or the **V** key.
+Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and
+train, pedestrians and **busy traffic** (up to 70 cars circulating in each city),
+police on foot, fire truck (blazes), ambulance (rescue missions), industrial
+harbour, cheat code, **four languages** (French, English, Spanish, German) and a
+**light CRT effect** (scanlines, vignette, glass glare), **off by default** —
+switch it on with the *CRT* entry of the main menu or the **V** key.
 
 ### Play
 
@@ -65,11 +66,12 @@ Jeu d'action urbain en vue de dessus, graphisme 8 bits, **un seul fichier** :
 au pixel dans des canvas, 256 × 224).
 
 Trois villes fixes (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tramway et
-train, piétons et circulation, police à pied, camion de pompiers (incendies),
-ambulance (mission de secours), port industriel, cheat code, **quatre langues**
-(français, anglais, espagnol, allemand) et un **léger effet CRT** (lignes de
-balayage, vignettage, reflet de verre), **éteint par défaut** — on l'allume par
-l'entrée *CRT* du menu principal ou la touche **V**.
+train, piétons et une **circulation dense** (jusqu'à 70 voitures par ville), police
+à pied, camion de pompiers (incendies), ambulance (mission de secours), port
+industriel, cheat code, **quatre langues** (français, anglais, espagnol, allemand)
+et un **léger effet CRT** (lignes de balayage, vignettage, reflet de verre),
+**éteint par défaut** — on l'allume par l'entrée *CRT* du menu principal ou la
+touche **V**.
 
 ### Jouer
 

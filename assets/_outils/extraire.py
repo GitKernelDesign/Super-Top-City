@@ -569,10 +569,14 @@ ecran("buildWorld(MAPS[0]); state='title'; menuIdx=0; draw();", 'ecran_menu')
 ecran("menuIdx=2; draw();", 'ecran_menu_carte')
 ecran("state='rules'; draw();", 'ecran_regles')
 ecran("state='maps'; carteIdx=1; draw();", 'ecran_choix_carte')
+# on roule quelques secondes : la rue se garnit de circulation et le joueur
+# n'est plus planté au milieu du carrefour (sinon le trafic attend hors champ)
 for i, slug in enumerate(SLUGS):
-    ecran("setMap(%d); state='play'; msgT=0; keys.ArrowLeft=true;"
-          "for(let n=0;n<26;n++){ T+=1/60; update(1/60); }"
-          "keys.ArrowLeft=false; msgT=0; draw();" % i, 'ecran_jeu_%s' % slug)
+    ecran("setMap(%d); state='play'; msgT=0; keys.ArrowUp=true;"
+          "for(let n=0;n<220;n++){ T+=1/60; update(1/60);"
+          "  if(n===120) keys.ArrowLeft=true; if(n===130) keys.ArrowLeft=false; }"
+          "keys.ArrowUp=false; keys.ArrowLeft=false; msgT=0; draw();" % i,
+          'ecran_jeu_%s' % slug)
 # la police saute de la voiture et poursuit le joueur a pied
 ecran("setMap(0); state='play'; player.mode='foot'; player.car=null; player.z=0;"
       "crime(1);"

@@ -444,7 +444,7 @@ majLangPage();
 const MAPS=[
   { id:'usa', nom:'LIBERTY HEIGHTS', pays:'ÉTATS-UNIS', arch:'GRILLE & GRATTE-CIEL',
     niveau:1, seed:1987, tram:false, train:false,   // carte sans tramway ni train
-    trafic:[18,8,22],                               // [total, près du joueur, plafond]
+    trafic:[72,45,84],                              // [visé, autour du joueur, plafond dur]
     merge:0.06, parks:0.07, parkPond:0.25, parkTrees:3, annexe:0.30,
     courtyard:T_YARD, courtyardDecor:2, armory:0.26,
     lots:[0,0,1,1,2,2,3,4, 9,10,11, 5],        // gratte-ciel et parkings
@@ -455,7 +455,7 @@ const MAPS=[
 
   { id:'europe', nom:'LE VIEUX PORT', pays:'EUROPE', arch:'RUELLES & TOITS DE TUILES',
     niveau:2, seed:1452, train:false, port:true,     // carte sans train, avec le port
-    trafic:[18,8,22],
+    trafic:[62,38,72],                              // ruelles pavées du port : un cran en dessous
     merge:0.28, parks:0.16, parkPond:0.55, parkTrees:7, annexe:0.45,
     courtyard:T_PATH, courtyardDecor:3, armory:0.18,
     lots:[5,6,7,8, 5,6,7,8, 9,10,11,12, 0,3,4],
@@ -467,7 +467,7 @@ const MAPS=[
 
   { id:'asie', nom:'NÉO-KOWLOON', pays:'ASIE', arch:'LABYRINTHE DENSE',
     niveau:3, seed:7331, sens:'gauche',    // on y roule à gauche
-    trafic:[15,7,18],                       // ruelles étroites : moins de caisses
+    trafic:[60,36,72],                      // ruelles étroites : un peu moins de caisses
     merge:0.48, parks:0.10, parkPond:0.40, parkTrees:5, annexe:0.60,
     courtyard:T_YARD, courtyardDecor:4, armory:0.15,
     lots:[3,4,5,6,9,10,12, 0,1,2, 9,12, 5,6, 3,9],
@@ -3687,6 +3687,7 @@ player.car={x:SPAWN.x,y:SPAWN.y,ang:-Math.PI/2,ai:'free',kind:'hero',
             spr:SPR.hero,spd:0,spd0:0,key:-1,hw:6,hh:8,r:7,hp:HIT.hero};
 cars.push(player.car);
 
+const RAYON_TRAFIC=1000;      // au-delà, une caisse de trafic est recyclée
 let copSpawnCd=2, trafSpawnCd=0;
 
 function randRoadPoint(minD,maxD,aheadOf){
@@ -3716,12 +3717,18 @@ function placeFree(p){                         // un point de route sans caisse 
   for(const c of cars) if(Math.hypot(c.x-p.x,c.y-p.y)<c.r+14) return false;
   return true;
 }
-function spawnTraffic(){
+function spawnTraffic(bande){
   const ahead=(player.mode==='car'&&player.car)?player.car.ang:null;
-  for(let essai=0;essai<8;essai++){
-    const p=randRoadPoint(280,720,ahead)||randRoadPoint(280,720);
-    if(placeFree(p)){ cars.push(mkCar(p.x,p.y,p.ang,'traffic')); return; }
+  const minD=bande?bande[0]:230, maxD=bande?bande[1]:700;
+  // plus d'essais qu'avant : la rue est plus chargée, il faut chercher un peu
+  for(let essai=0;essai<40;essai++){
+    const p=randRoadPoint(minD,maxD,ahead)||randRoadPoint(minD,maxD);
+    if(!p) continue;
+    // jamais une caisse qui apparaît sous les yeux du joueur
+    if(Math.abs(p.x-player.x)<152 && Math.abs(p.y-player.y)<128) continue;
+    if(placeFree(p)){ cars.push(mkCar(p.x,p.y,p.ang,'traffic')); return true; }
   }
+  return false;
 }
 function spawnCop(){
   for(let essai=0;essai<8;essai++){
@@ -4281,7 +4288,7 @@ function updateIncendie(dt){
     incendie.x=f.x; incendie.y=f.y; incendie.fx=f.fx; incendie.fy=f.fy;
     incendie.roof=f.roof; incendie.eau=0;
     const d=Math.hypot(f.x-player.x, f.y-player.y);
-    incendie.timer=Math.max(6, d/95+4);         // court : il faut foncer
+    incendie.timer=Math.max(8, d/90+6);         // court : il faut foncer (trafic dense)
     msg(TRAD('INCENDIE ! FONCE AU MARQUEUR')); sfx('sirene');
     return;
   }
@@ -4414,7 +4421,7 @@ function updateSecours(dt){
     // délai calculé sur les distances : aller + retour + une marge de manœuvre
     const d =Math.hypot(site.x-amb.x, site.y-amb.y);
     const d2=Math.hypot(site.x-HOPITAL.doorX, site.y-HOPITAL.doorY);
-    secours.total=Math.max(16, d/95 + d2/95 + 12);
+    secours.total=Math.max(18, d/90 + d2/90 + 15);
     secours.timer=secours.total;
     msg(TRAD('APPEL : UN BLESSÉ — FONCE AU MARQUEUR')); sfx('sirene');
     return;
@@ -4819,7 +4826,7 @@ function updatePed(p,dt){
     if(p.t<=0){
       p.t=0.7+Math.random()*2.4;
       // parfois : traverser pour aller prendre une voiture garée
-      const capT=(WORLD.trafic||[18,8,22])[2];
+      const capT=(WORLD.trafic||[72,45,84])[2];
       if(!p.metier && (p.essai||0)<2 && Math.random()<0.15 && traficActuel()<capT){
         const c=voitureAPrendre(p);
         if(c){ c.reserve=true; p.go=c; p.essai=(p.essai||0)+1; return; }
@@ -5064,19 +5071,35 @@ function update(dt){
   for(let i=cars.length-1;i>=0;i--){
     const c=cars[i];
     if(c.ai!=='traffic') continue;
-    if(c.respawn || Math.hypot(c.x-player.x,c.y-player.y)>1400) cars.splice(i,1);
+    // rayon de vie plus court qu'avant : le trafic reste groupé autour du
+    // joueur au lieu de se disperser aux quatre coins de la carte
+    if(c.respawn || Math.hypot(c.x-player.x,c.y-player.y)>RAYON_TRAFIC) cars.splice(i,1);
   }
   trafSpawnCd-=dt;
   if(trafSpawnCd<=0){
-    trafSpawnCd=0.35;
-    const cap=WORLD.trafic||[18,8,22];
+    trafSpawnCd=0.18;
+    const cap=WORLD.trafic||[72,45,84];         // [visé, autour du joueur, plafond dur]
     let n=0, near=0;
     for(const c of cars) if(c.ai==='traffic'){
       n++;
       if(Math.hypot(c.x-player.x,c.y-player.y)<650) near++;
     }
-    if(n<cap[0]) spawnTraffic();
-    if(near<cap[1] && n<cap[2]) spawnTraffic();   // on regarnit devant le joueur
+    let combien=0;
+    // la rue autour du joueur d'abord : on la garnit à coup de caisses
+    // garées hors champ, qui arrivent en roulant
+    if(near<cap[1] && n<cap[2]) combien++;
+    if(near<cap[1]*0.5 && n<cap[2]) combien++;    // le quartier se vide : on double
+    // et on complète la ville, sans jamais dépasser le plafond de la carte
+    if(near>=cap[1] && n<cap[0] && n<cap[2]) combien++;
+    // réservoir à moitié vide (démarrage, arrivée en voiture) : on remplit plus vite
+    if(n<cap[0]*0.5) combien=Math.max(combien,3);
+    for(let k=0;k<combien;k++){
+      let compte=0;
+      for(const c of cars) if(c.ai==='traffic') compte++;
+      if(compte>=cap[2]) break;                 // plafond dur : on ne dépasse jamais
+      const ok=(near<cap[1]) ? spawnTraffic([200,450]) : spawnTraffic();
+      if(!ok) break;
+    }
   }
   let civils=0; for(const p of peds) if(!p.metier) civils++;
   for(let i=civils;i<20;i++) spawnPed(player.x,player.y,false);   // 20 passants, en plus des agents
@@ -5748,7 +5771,7 @@ function setMap(i){
   spawnPompiers(3);                               // l'équipe de garde
   spawnFlics(3);                                  // les agents à pied de la carte
   for(let n=0;n<14;n++) spawnPed(SPAWN.x,SPAWN.y,false);
-  for(let n=0;n<6;n++) spawnTraffic();
+  for(let n=0, k=Math.round((WORLD.trafic||[72,45,84])[0]*0.55); n<k; n++) spawnTraffic();
   msg(TRAD('CARTE : {0}', MAPS[mapIdx].nom));
 }
 
