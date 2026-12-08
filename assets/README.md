@@ -203,7 +203,12 @@ elle, jamais sur une zone industrielle) :
   « IL ESQUIVE — ON NE FRAPPE PAS UN AGENT ! » : tu deviens recherché et la police
   se lance à tes trousses. Les autres piétons, eux, encaissent toujours le coup ;
 - les agents **ne volent jamais de voiture** et **ne traversent pas les murs** ; un
-  agent renversé compte comme un piéton fauché (crime +1).
+  agent renversé compte comme un piéton fauché (crime +1) ;
+- **la circulation se range** sur le côté dès qu'une sirène approche à moins de
+  112 px : les voitures se décalent de 13 px vers le trottoir opposé, lèvent le pied
+  et pilent si le véhicule prioritaire est juste devant, puis reprennent leur file
+  dès qu'il est passé. Même chose pour le **camion de pompiers** et l'**ambulance**
+  quand on les conduit (un véhicule de secours à l'arrêt, lui, ne fige pas la rue).
 
 ## Cheat code
 

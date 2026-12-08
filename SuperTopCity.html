@@ -4478,8 +4478,41 @@ function laneTarget(c){
   if(dy!==0){ const b=Math.round((c.x-32)/BPX); return {ax:'x',v:b*BPX+voieV(dy)}; }
   const b=Math.round((c.y-32)/BPX);   return {ax:'y',v:b*BPX+voieH(dx)};
 }
+
+// ---------- véhicules à sirène : la circulation se range sur le côté ----------
+// police en chasse, camion de pompiers et ambulance en intervention. Un
+// véhicule de secours garé devant sa porte n'a pas la priorité.
+function estPrioritaire(c){
+  if(!c || c.dead) return false;
+  if(c.ai==='police') return true;
+  if(c.kind==='pompier' || c.kind==='ambulance')
+    return c===player.car || Math.abs(c.spd)>20;      // en route, sirène allumée
+  return false;
+}
+let PRIOS=[];                                  // les véhicules à sirène du moment
+function majPrios(){
+  PRIOS.length=0;
+  for(const c of cars) if(estPrioritaire(c)) PRIOS.push(c);
+}
+function prioProche(c){                        // la sirène la plus proche, ou null
+  let best=null, bd=1e9;
+  const nx=-Math.sin(c.ang), ny=Math.cos(c.ang);
+  for(const o of PRIOS){
+    if(o===c) continue;
+    const dx=o.x-c.x, dy=o.y-c.y;
+    if(Math.abs(dx*nx+dy*ny)>44) continue;      // une autre rue : on ne bouge pas
+    const d=Math.hypot(dx,dy);
+    if(d<112 && d<bd){ bd=d; best=o; }
+  }
+  return best;
+}
 function updateTraffic(c,dt){
   degager(c, (x,y)=>solidHit(x,y,c.r)||quaiHit(x,y,c.r));
+  // une sirène approche ? on se rangera sur le côté et on lèvera le pied.
+  // Un véhicule de secours à l'arrêt, lui, ne fige pas la rue.
+  const prio0=prioProche(c);
+  const prio=(prio0 && (prio0===player.car || Math.abs(prio0.spd)>12)) ? prio0 : null;
+  if(prio) c.prioT=0.45; else c.prioT=Math.max(0,(c.prioT||0)-dt);
   // obstacle devant ? (mur, quai du port ou véhicule)
   const look=c.hh+7;
   const dvx=c.x+Math.cos(c.ang)*look, dvy=c.y+Math.sin(c.ang)*look;
@@ -4504,7 +4537,7 @@ function updateTraffic(c,dt){
   }
   // carrefour : on lève le pied, on marque parfois l'arrêt, et on cède le
   // passage au trafic transversal (jamais garé dans la boîte)
-  let arretSignal=false, levePied=false;
+  let arretSignal=false, levePied=false, arretPrio=false;
   if(!stop){
     const ctl=controleDevant(c);
     if(ctl && ctl.d>SIG_LIGNE){
@@ -4533,6 +4566,12 @@ function updateTraffic(c,dt){
     // sauf s'il y a vraiment une caisse devant : on ne l'encastre pas
     if(c.boxStopT>2.5 && !parFile){ stop=false; arretSignal=false; if(c.spd<14) c.spd=14; }
   }else c.boxStopT=0;
+  // véhicule prioritaire : on pile s'il est juste devant, sinon on ralentit
+  if(prio){
+    const al=(prio.x-c.x)*Math.cos(c.ang)+(prio.y-c.y)*Math.sin(c.ang);
+    if(al>-6 && al<42){ stop=true; arretPrio=true; }
+    else c.spd=Math.min(c.spd, c.spd0*0.6);
+  }
   if(stop) c.spd=Math.max(0,c.spd-(arretSignal?360:260)*dt);
   else{
     c.spd=Math.min(c.spd0,c.spd+90*dt);
@@ -4560,13 +4599,30 @@ function updateTraffic(c,dt){
       }
     }
   }
-  // recentrage dans le couloir
+  // recentrage dans le couloir — décalé sur le côté si on laisse passer une sirène
   const lt=laneTarget(c);
-  if(lt.ax==='x') c.x+=clamp(lt.v-c.x,-45*dt,45*dt);
-  else            c.y+=clamp(lt.v-c.y,-45*dt,45*dt);
+  const nx=-Math.sin(c.ang), ny=Math.cos(c.ang);            // perpendiculaire (gauche)
+  let dec=0;
+  if(c.prioT>0){
+    let cote=c.rangeCote||(c.rangeCote=(Math.random()<0.5?-1:1));
+    if(prio){                                               // du côté opposé à la sirène
+      const s=(prio.x-c.x)*nx+(prio.y-c.y)*ny;
+      if(Math.abs(s)>4) cote=(s>0?-1:1);
+      c.rangeCote=cote;
+    }
+    // on ne se range que si la place est libre : mur, quai, tramway
+    for(const amp of [13,10,7,4]){
+      const px=(lt.ax==='x') ? lt.v+cote*amp*nx : c.x;
+      const py=(lt.ax==='x') ? c.y               : lt.v+cote*amp*ny;
+      if(!solidHit(px,py,c.r) && !quaiHit(px,py,c.r)){ dec=cote*amp; break; }
+    }
+  }
+  const kk=(c.prioT>0?115:45)*dt;
+  if(lt.ax==='x') c.x+=clamp(lt.v+dec*nx-c.x,-kk,kk);
+  else            c.y+=clamp(lt.v+dec*ny-c.y,-kk,kk);
   // désenclavement : seule une façade bloquante fait chercher une autre direction
   // (faire la queue ou attendre à une ligne ne compte pas : on patiente sagement)
-  if(arretSignal){ c.stuck=0; c.fileT=0; }
+  if(arretSignal || arretPrio){ c.stuck=0; c.fileT=0; }
   else if(parFile || parRail){
     c.stuck=0; c.fileT=(c.fileT||0)+dt;
     if(c.fileT>8) c.respawn=true;                  // file figée : on la remplace
@@ -5041,6 +5097,7 @@ function update(dt){
     }
   }
 
+  majPrios();                     // police, pompiers, ambulance : qui a la sirène
   for(const c of cars){
     if(c.ai==='traffic')       updateTraffic(c,dt);
     else if(c.ai==='police')   updateCop(c,dt);
