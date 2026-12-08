@@ -22,6 +22,23 @@ Commandes : flèches ou WASD, **E** monter/descendre, **Espace** freiner, **K** 
 **F** tirer, **G** pistolet, **H** fusil, **P** pause, **M** muet. La langue se change
 dans le menu (*Langue*).
 
+## Licence
+
+**Creative Commons Attribution — Pas d'utilisation commerciale — Partage dans les mêmes
+conditions 4.0 International (CC BY-NC-SA 4.0)** — texte intégral dans [`LICENSE`](LICENSE).
+
+Tu peux jouer, copier, modifier et redistribuer le jeu et ses ressources (code et
+graphismes) à trois conditions : **citer l'auteur** (*GitKernelDesign*), **ne pas en
+faire un usage commercial**, et **partager tes versions modifiées sous la même licence**.
+
+```
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+© 2026 GitKernelDesign
+```
+
+Résumé lisible et texte de référence :
+<https://creativecommons.org/licenses/by-nc-sa/4.0/> (et sa [traduction française](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr)).
+
 ## Ressources
 
 `assets/` contient tous les PNG extraits du jeu (galerie à ouvrir : `assets/index.html`),
