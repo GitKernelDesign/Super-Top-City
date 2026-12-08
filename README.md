@@ -16,7 +16,7 @@ no external assets: everything is drawn pixel by pixel in canvases, 256 × 224).
 Three fixed cities (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tram and train,
 pedestrians and traffic, police on foot, fire truck (blazes), ambulance (rescue
 missions), industrial harbour, cheat code, **four languages** (French, English,
-Spanish, German).
+Spanish, German) and a **light CRT effect** (scanlines, vignette, glass glare).
 
 ### Play
 
@@ -28,8 +28,8 @@ python3 -m http.server 8000
 ```
 
 Controls: arrows or WASD, **E** get in / get out, **Space** brake, **K** punch,
-**F** shoot, **G** pistol, **H** rifle, **P** pause, **M** mute. The language is
-changed in the main menu (*Language*, cycles FR → EN → ES → DE).
+**F** shoot, **G** pistol, **H** rifle, **P** pause, **M** mute, **V** CRT filter
+on/off. The language is changed in the main menu (*Language*, cycles FR → EN → ES → DE).
 
 ### License
 
@@ -66,7 +66,8 @@ au pixel dans des canvas, 256 × 224).
 Trois villes fixes (`LIBERTY HEIGHTS`, `LE VIEUX PORT`, `NÉO-KOWLOON`), tramway et
 train, piétons et circulation, police à pied, camion de pompiers (incendies),
 ambulance (mission de secours), port industriel, cheat code, **quatre langues**
-(français, anglais, espagnol, allemand).
+(français, anglais, espagnol, allemand) et un **léger effet CRT** (lignes de
+balayage, vignettage, reflet de verre).
 
 ### Jouer
 
@@ -78,8 +79,9 @@ python3 -m http.server 8000
 ```
 
 Commandes : flèches ou WASD, **E** monter/descendre, **Espace** freiner, **K** frapper,
-**F** tirer, **G** pistolet, **H** fusil, **P** pause, **M** muet. La langue se change
-dans le menu principal (*Langue*, cycle FR → EN → ES → DE).
+**F** tirer, **G** pistolet, **H** fusil, **P** pause, **M** muet, **V** filtre CRT
+(actif/inactif). La langue se change dans le menu principal (*Langue*, cycle
+FR → EN → ES → DE).
 
 ### Licence
 

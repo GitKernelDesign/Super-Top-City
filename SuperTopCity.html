@@ -7,11 +7,32 @@
 <style>
   html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;
     display:flex;align-items:center;justify-content:center;}
-  canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;}
+  canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;display:block;}
+  /* ---- effet CRT léger : lignes de balayage, vignettage, reflet de verre ---- */
+  #ecran{position:relative;line-height:0;border-radius:8px;overflow:hidden;--ligne:3px;
+    box-shadow:0 0 0 2px #0d0d14, 0 0 26px rgba(0,0,0,.85) inset, 0 0 20px #000;}
+  #ecran canvas{filter:saturate(1.06) brightness(1.04) contrast(1.03);}
+  #crt{position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,
+      rgba(0,0,0,.22) 0, rgba(0,0,0,.22) 1px,
+      rgba(0,0,0,0) 1px, rgba(0,0,0,0) var(--ligne));
+    animation:crt-brillance 6s ease-in-out infinite;}
+  #crt::before{content:'';position:absolute;inset:0;           /* reflet */
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,0) 42%);}
+  #crt::after{content:'';position:absolute;inset:0;            /* vignettage */
+    background:radial-gradient(115% 105% at 50% 50%,
+      rgba(0,0,0,0) 52%, rgba(0,0,0,.34) 100%);}
+  @keyframes crt-brillance{0%,100%{opacity:.9} 50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){#crt{animation:none}}
+  body.sans-crt #crt{display:none;}                            /* touche V */
+  body.sans-crt #ecran canvas{filter:none;}
 </style>
 </head>
 <body>
-<canvas id="c" width="256" height="224"></canvas>
+<div id="ecran">
+  <canvas id="c" width="256" height="224"></canvas>
+  <div id="crt" aria-hidden="true"></div>
+</div>
 <noscript>Il faut JavaScript pour jouer.</noscript>
 <script>
 'use strict';
@@ -60,10 +81,22 @@ const VIEW_W = 256, VIEW_H = 224;                 // résolution "NES"
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 ctx.imageSmoothingEnabled = false;
+// ---------- effet CRT léger : une surcouche CSS, réglable avec V ----------
+// Les lignes de balayage suivent le facteur d'agrandissement : une ligne sombre
+// par rangée de pixels du jeu, donc jamais de moiré quel que soit l'écran.
+let crt = true, pxEchelle = 3;
+const ecran = document.getElementById('ecran');
+function majCRT(){
+  try{
+    document.body.classList.toggle('sans-crt', !crt);
+    if(ecran && ecran.style) ecran.style.setProperty('--ligne', pxEchelle + 'px');
+  }catch(e){}
+}
 function fit(){
   const s = Math.max(2, Math.floor(Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H)));
   cv.style.width  = (VIEW_W * s) + 'px';
   cv.style.height = (VIEW_H * s) + 'px';
+  pxEchelle = s; majCRT();
 }
 addEventListener('resize', fit); fit();
 
@@ -359,8 +392,9 @@ const DICO={
   "F : TIRER":["F: SHOOT","F: DISPARAR","F: SCHIESSEN"],
   "G : PISTOLET     H : FUSIL":["G: PISTOL     H: RIFLE","G: PISTOLA     H: RIFLE",
                                 "G: PISTOLE     H: GEWEHR"],
-  "P : PAUSE     M : MUET":["P: PAUSE     M: MUTE","P: PAUSA     M: MUDO",
-                            "P: PAUSE     M: STUMM"],
+  "P : PAUSE     M : MUET     V : CRT":["P: PAUSE     M: MUTE     V: CRT",
+                                        "P: PAUSA     M: MUDO     V: CRT",
+                                        "P: PAUSE     M: STUMM     V: CRT"],
   "ECHAPPE : RETOUR":["ESC: BACK","ESC: VOLVER","ESC: ZURÜCK"],
   "FLECHES + ENTREE":["ARROWS + ENTER","FLECHAS + ENTER","PFEILE + ENTER"],
   "FLECHES  ENTREE  ECHAP":["ARROWS  ENTER  ESC","FLECHAS  ENTER  ESC","PFEILE  ENTER  ESC"],
@@ -3717,6 +3751,7 @@ addEventListener('keydown',e=>{
   keys[e.code]=true;
   initAudio();
   if(e.code==='KeyM'){ muted=!muted; if(engGain)engGain.gain.value=0; }
+  if(e.code==='KeyV'){ crt=!crt; majCRT(); return; }   // effet CRT on/off
   // --- menu principal
   if(state==='title'){
     if(e.code==='ArrowUp'||e.code==='KeyW'){ menuIdx=(menuIdx+MENU.length-1)%MENU.length; sfx('open'); return; }
@@ -5653,7 +5688,7 @@ const REGLES=[
   ['C','K : FRAPPER'],
   ['C','F : TIRER'],
   ['C','G : PISTOLET     H : FUSIL'],
-  ['C','P : PAUSE     M : MUET']
+  ['C','P : PAUSE     M : MUET     V : CRT']
 ];
 function drawMenuRegles(){
   fondMenu();
