@@ -39,7 +39,10 @@ on/off. The language is changed in the main menu (*Language*, cycles FR → EN �
 ### Linux (AppImage)
 
 `electron/` holds a minimal Electron wrapper (one window, no menu bar) that plays the
-HTML file exactly as-is. To build the AppImage:
+HTML file exactly as-is. A ready-made binary is attached to the
+[**v1.1.0 release**](https://github.com/GitKernelDesign/super-top-city/releases/latest)
+(`SuperTopCity-1.1.0-x86_64.AppImage`, 121 MB, with its `.sha256`). To build it
+yourself:
 
 ```bash
 cd electron
@@ -110,7 +113,10 @@ FR → EN → ES → DE).
 ### Linux (AppImage)
 
 `electron/` contient une enveloppe Electron minimale (une fenêtre, sans barre de
-menus) qui joue le fichier HTML tel quel. Pour construire l'AppImage :
+menus) qui joue le fichier HTML tel quel. Un binaire tout prêt est joint à la
+[**release v1.1.0**](https://github.com/GitKernelDesign/super-top-city/releases/latest)
+(`SuperTopCity-1.1.0-x86_64.AppImage`, 121 Mo, avec son `.sha256`). Pour la
+construire toi-même :
 
 ```bash
 cd electron
