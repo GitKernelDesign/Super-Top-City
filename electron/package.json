@@ -1,0 +1,42 @@
+{
+  "name": "super-top-city-1987",
+  "productName": "Super Top-City 1987",
+  "version": "1.1.0",
+  "description": "Jeu d'action urbain 8 bits en vue de dessus, un seul fichier HTML.",
+  "license": "GPL-3.0-or-later",
+  "author": "GitKernelDesign",
+  "main": "main.js",
+  "scripts": {
+    "prep": "node prep.js",
+    "start": "npm run prep && electron .",
+    "build": "npm run prep && electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "org.gitkerneldesign.supertopcity",
+    "productName": "Super Top-City 1987",
+    "files": [
+      "main.js",
+      "SuperTopCity.html",
+      "build/icons/1024x1024.png"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "build/icons",
+      "synopsis": "Jeu d'action urbain 8 bits",
+      "description": "Super Top-City 1987 : trois villes, circulation dense, police, pompiers et ambulance. Rendu 256x224 au pixel.",
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "SuperTopCity-${version}-x86_64.AppImage"
+    }
+  },
+  "homepage": "https://github.com/GitKernelDesign/super-top-city",
+  "desktopName": "super-top-city-1987.desktop"
+}

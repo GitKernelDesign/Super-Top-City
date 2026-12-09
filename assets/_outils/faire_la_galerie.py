@@ -14,7 +14,9 @@ ORDRE = {'apercus': ['ecran_menu.png', 'ecran_menu_carte.png', 'ecran_regles.png
                      'ecran_menu_allemand.png', 'ecran_jeu_liberty_heights.png',
                      'ecran_jeu_vieux_port.png', 'ecran_jeu_neo_kowloon.png',
                      'ecran_police.png', 'ecran_pause.png', 'ecran_arrestation.png',
-                     'ecran_game_over.png']}
+                     'ecran_game_over.png'],
+         'icones': ['icone_512.png', 'icone_256.png', 'icone_128.png', 'icone_64.png',
+                    'icone_32.png', 'icone_24.png', 'icone_16.png']}
 
 def ls(rel, skip=()):
     p = os.path.join(A, rel)
@@ -91,6 +93,11 @@ SECTIONS = [
   "Police bitmap 5 × 7 (planche de caractères), étoiles de recherche, exemple de texte.", 4),
  ('effets', 'Effets',
   "Fumée, brûlure, sang, trois images d'explosion, marqueurs de mission.", 6),
+ ('icones', "Icône de l'application",
+  "Carré arrondi <b>vert</b> à la manière de macOS, avec la <b>voiture du joueur</b> "
+  "(sprite 12 × 18 du jeu, agrandi au plus près, ombre douce). L'original "
+  "<b>1024 × 1024</b> est <code>assets/icone.png</code>, à la racine : c'est lui qui "
+  "sert d'icône à l'AppImage Linux. Les tailles ci-dessous en sont tirées.", 1),
 ]
 SKIP = {}
 

@@ -219,6 +219,22 @@ pas bougé (12 px de tolérance) : dès qu'on a roulé ou marché, la frappe ré
 partie ou un changement de carte. La touche finale `h` est avalée par le code, elle
 n'achète donc pas de fusil au passage.
 
+## Icône
+
+L'icône du jeu, à la manière de macOS : un **carré arrondi vert** (dégradé du vert
+clair en haut au vert profond en bas, reflet de verre sur le bord haut), la
+**voiture du joueur** au centre — le sprite 12 × 18 du jeu, agrandi au plus près
+pour garder les pixels nets — et une ombre douce sous la caisse.
+
+- `icone.png` (racine des ressources) : l'original **1024 × 1024**, avec ses coins
+  transparents ; c'est le fichier utilisé par l'AppImage Linux (`electron/build/icons/`) ;
+- `icones/` : les tailles dérivées **512, 256, 128, 64, 32, 24 et 16 px**, pour les
+  docks et les gestionnaires de fichiers.
+
+Le carré mesure 824 px de côté sur 1024 (marges de 100 px) et son rayon de coin est
+de 185 px, comme les icônes du système. Les découpes sont calculées par une fonction
+de distance signée : les bords restent lisses à toutes les tailles.
+
 ## Arborescence
 
 | Dossier | Contenu | Fichiers |
@@ -238,8 +254,9 @@ n'achète donc pas de fusil au passage.
 | `personnages/` | piétons (7 couleurs × 2 images de marche), joueur à pied, coup de poing, client de taxi, policier (marche, radio, cinq carnations), conducteur éjecté, pompier (2 images) | 26 |
 | `interface/` | police bitmap 5 × 7, étoiles de recherche, exemple de texte | 4 |
 | `effets/` | fumée, brûlure, sang, 3 images d'explosion, marqueurs de mission | 8 |
+| `icones/` | l'icône du jeu en 512, 256, 128, 64, 32, 24 et 16 px (l'original 1024 px est `icone.png` à la racine) | 7 |
 
-183 PNG dans les dossiers ci-dessus + `planche_nouveautes.png` à la racine, soit **184**, fond transparent partout où c'est utile.
+190 PNG dans les dossiers ci-dessus + `planche_nouveautes.png` et `icone.png` à la racine, soit **192**, fond transparent partout où c'est utile.
 
 ## Conventions
 

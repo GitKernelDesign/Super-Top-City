@@ -1,5 +1,7 @@
 # SUPER TOP-CITY 1987 — v 1.1.0
 
+<p align="center"><img src="assets/icone.png" alt="Icône : carré arrondi vert avec la voiture du joueur" width="128"></p>
+
 **English** · [Français](#français)
 
 <img src="screenshot.png" alt="In-game screenshot: a four-way junction in LIBERTY HEIGHTS with the player car, the HUD (money, wanted stars, timer) and the minimap" width="512">
@@ -33,6 +35,23 @@ python3 -m http.server 8000
 Controls: arrows or WASD, **E** get in / get out, **Space** brake, **K** punch,
 **F** shoot, **G** pistol, **H** rifle, **P** pause, **M** mute, **V** CRT filter
 on/off. The language is changed in the main menu (*Language*, cycles FR → EN → ES → DE).
+
+### Linux (AppImage)
+
+`electron/` holds a minimal Electron wrapper (one window, no menu bar) that plays the
+HTML file exactly as-is. To build the AppImage:
+
+```bash
+cd electron
+npm install      # Node 20+ ; downloads Electron (~120 MB)
+npm run build    # -> dist/SuperTopCity-1.1.0-x86_64.AppImage (~121 MB)
+```
+
+Then `chmod +x dist/SuperTopCity-*.AppImage && ./dist/SuperTopCity-*.AppImage`.
+The window opens at 1024 × 896 (the 256 × 224 canvas ×4); **F11** toggles full screen
+and **Échap** leaves it. The AppImage is **not** committed: at 121 MB it is too heavy
+for git. Its icon is `assets/icone.png` — a green rounded square holding the player's
+car — also shipped in eight sizes under `electron/build/icons/`.
 
 ### License
 
@@ -87,6 +106,23 @@ Commandes : flèches ou WASD, **E** monter/descendre, **Espace** freiner, **K** 
 **F** tirer, **G** pistolet, **H** fusil, **P** pause, **M** muet, **V** filtre CRT
 (actif/inactif). La langue se change dans le menu principal (*Langue*, cycle
 FR → EN → ES → DE).
+
+### Linux (AppImage)
+
+`electron/` contient une enveloppe Electron minimale (une fenêtre, sans barre de
+menus) qui joue le fichier HTML tel quel. Pour construire l'AppImage :
+
+```bash
+cd electron
+npm install      # Node 20+ ; télécharge Electron (~120 Mo)
+npm run build    # -> dist/SuperTopCity-1.1.0-x86_64.AppImage (~121 Mo)
+```
+
+Puis `chmod +x dist/SuperTopCity-*.AppImage && ./dist/SuperTopCity-*.AppImage`.
+La fenêtre s'ouvre en 1024 × 896 (le canevas 256 × 224 ×4) ; **F11** bascule en plein
+écran, **Échap** en sort. L'AppImage n'est **pas** versionnée : 121 Mo, trop lourd
+pour git. Son icône est `assets/icone.png` — un carré arrondi vert avec la voiture du
+joueur — également livrée en huit tailles dans `electron/build/icons/`.
 
 ### Licence
 
