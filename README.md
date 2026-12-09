@@ -56,6 +56,21 @@ and **Échap** leaves it. The AppImage is **not** committed: at 121 MB it is too
 for git. Its icon is `assets/icone.png` — a green rounded square holding the player's
 car — also shipped in eight sizes under `electron/build/icons/`.
 
+### Windows (portable and setup)
+
+Two builds are attached to the
+[**v1.1.0 release**](https://github.com/GitKernelDesign/Super-Top-City/releases/latest):
+
+| File | What it is |
+|---|---|
+| `SuperTopCity-1.1.0-portable.exe` | a single file, no installation: run it and the game starts (the first launch unpacks to `%TEMP%`, a few seconds) |
+| `SuperTopCity-1.1.0-Setup.exe` | classic installer: folder of your choice, Start-menu and desktop shortcuts, uninstaller |
+
+Both are unsigned (no code-signing certificate), so Windows may show *Windows protected
+your PC* on first run: **More info → Run anyway**. Rebuild them with
+`cd electron && npm run build -- --win`; the icon comes from `build/icon.ico` (seven
+sizes, 16 to 256 px).
+
 ### License
 
 Free software under the **GNU General Public License, version 3 or later**
@@ -129,6 +144,22 @@ La fenêtre s'ouvre en 1024 × 896 (le canevas 256 × 224 ×4) ; **F11** bascule
 écran, **Échap** en sort. L'AppImage n'est **pas** versionnée : 121 Mo, trop lourd
 pour git. Son icône est `assets/icone.png` — un carré arrondi vert avec la voiture du
 joueur — également livrée en huit tailles dans `electron/build/icons/`.
+
+### Windows (portable et setup)
+
+Deux binaires sont joints à la
+[**release v1.1.0**](https://github.com/GitKernelDesign/Super-Top-City/releases/latest) :
+
+| Fichier | Ce que c'est |
+|---|---|
+| `SuperTopCity-1.1.0-portable.exe` | un seul fichier, sans installation : on le lance, le jeu démarre (le premier démarrage décompresse dans `%TEMP%`, quelques secondes) |
+| `SuperTopCity-1.1.0-Setup.exe` | installateur classique : dossier au choix, raccourcis menu Démarrer et bureau, désinstalleur |
+
+Les deux sont non signés (pas de certificat de signature de code) : Windows peut
+afficher *Windows a protégé votre PC* au premier lancement — **Informations
+complémentaires → Exécuter quand même**. Pour les reconstruire :
+`cd electron && npm run build -- --win` ; l'icône vient de `build/icon.ico` (sept
+tailles, de 16 à 256 px).
 
 ### Licence
 

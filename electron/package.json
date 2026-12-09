@@ -35,6 +35,34 @@
     },
     "appImage": {
       "artifactName": "SuperTopCity-${version}-x86_64.AppImage"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "SuperTopCity-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Super Top-City 1987",
+      "artifactName": "SuperTopCity-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "SuperTopCity-${version}-portable.${ext}"
     }
   },
   "homepage": "https://github.com/GitKernelDesign/Super-Top-City",
