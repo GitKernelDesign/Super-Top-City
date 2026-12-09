@@ -1,4 +1,4 @@
-# SUPER TOP-CITY 1987 — v 1.0.0
+# SUPER TOP-CITY 1987 — v 1.1.0
 
 **English** · [Français](#français)
 

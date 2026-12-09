@@ -1,4 +1,4 @@
-# Ressources graphiques — SUPER TOP-CITY 1987 (v 1.0.0)
+# Ressources graphiques — SUPER TOP-CITY 1987 (v 1.1.0)
 
 Tous les visuels du jeu `SuperTopCity.html`, sortis en PNG séparés.
 
@@ -34,7 +34,7 @@ on choisit la sienne dans le menu (*Choisir la carte*). Le menu offre quatre ent
 *Lancer le jeu*, *Règles du jeu* (un simple mémo des commandes : se déplacer, agir),
 *Choisir la carte* et *Langue*.
 
-## Langues — version 1.0.0
+## Langues — version 1.1.0
 
 Le jeu est **intégralement traduit** en quatre langues : **français** (langue de
 référence), **anglais**, **espagnol** et **allemand**.
@@ -53,7 +53,7 @@ référence), **anglais**, **espagnol** et **allemand**.
 - la police bitmap du jeu a reçu les glyphes qui manquaient : **Ñ** (espagnol) et
   **Ä** (allemand), en plus des accents déjà présents (É È Ê Ë À Â Ô Ö Ü Ç Í Ó) ;
   le ß est écrit « SS » et les accents espagnols évités (texte en capitales) ;
-- la version s'affiche en haut à droite du menu (**V 1.0.0**) et dans le titre de
+- la version s'affiche en haut à droite du menu (**V 1.1.0**) et dans le titre de
   la page.
 
 ## NÉO-KOWLOON, Tokyo vue de dessus
