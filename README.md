@@ -40,7 +40,7 @@ on/off. The language is changed in the main menu (*Language*, cycles FR → EN �
 
 `electron/` holds a minimal Electron wrapper (one window, no menu bar) that plays the
 HTML file exactly as-is. A ready-made binary is attached to the
-[**v1.1.0 release**](https://github.com/GitKernelDesign/super-top-city/releases/latest)
+[**v1.1.0 release**](https://github.com/GitKernelDesign/Super-Top-City/releases/latest)
 (`SuperTopCity-1.1.0-x86_64.AppImage`, 121 MB, with its `.sha256`). To build it
 yourself:
 
@@ -114,7 +114,7 @@ FR → EN → ES → DE).
 
 `electron/` contient une enveloppe Electron minimale (une fenêtre, sans barre de
 menus) qui joue le fichier HTML tel quel. Un binaire tout prêt est joint à la
-[**release v1.1.0**](https://github.com/GitKernelDesign/super-top-city/releases/latest)
+[**release v1.1.0**](https://github.com/GitKernelDesign/Super-Top-City/releases/latest)
 (`SuperTopCity-1.1.0-x86_64.AppImage`, 121 Mo, avec son `.sha256`). Pour la
 construire toi-même :
 
